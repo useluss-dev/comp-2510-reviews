@@ -113,6 +113,35 @@ void reverse(int *arr, size_t n) {
 ### Question 2
 
 ```c
+Node *push_back(Node *head, int v) {
+    Node *n = malloc(sizeof *n);
+    if (n == NULL) return head;
+    n->val = v;
+    n->next = NULL;
+
+    if (head == NULL) return n;
+
+    Node *cur = head;
+    while (cur->next != NULL) cur = cur->next;
+    cur->next = n;
+    return head;
+}
+
+Node *reverse_list(Node *head) {
+    Node *prev = NULL;
+    while (head != NULL) {
+        Node *next = head->next;
+        head->next = prev;
+        prev = head;
+        head = next;
+    }
+    return prev;
+}
+```
+
+### Question 3
+
+```c
 int *filter_evens(const int *arr, size_t n, size_t *out_count) {
     size_t count = 0;
     for (size_t i = 0; i < n; i++) {
@@ -120,7 +149,7 @@ int *filter_evens(const int *arr, size_t n, size_t *out_count) {
     }
     *out_count = count;
     if (count == 0) return NULL;
- 
+
     int *result = malloc(count * sizeof *result);
     if (result == NULL) {
         *out_count = 0;
@@ -133,35 +162,7 @@ int *filter_evens(const int *arr, size_t n, size_t *out_count) {
     return result;
 }
 ```
-
-### Question 3
  
-```c
-Node *push_back(Node *head, int v) {
-    Node *n = malloc(sizeof *n);
-    if (n == NULL) return head;
-    n->val = v;
-    n->next = NULL;
- 
-    if (head == NULL) return n;
- 
-    Node *cur = head;
-    while (cur->next != NULL) cur = cur->next;
-    cur->next = n;
-    return head;
-}
- 
-Node *reverse_list(Node *head) {
-    Node *prev = NULL;
-    while (head != NULL) {
-        Node *next = head->next;
-        head->next = prev;
-        prev = head;
-        head = next;
-    }
-    return prev;
-}
-```
 
 ### Question 4
 
