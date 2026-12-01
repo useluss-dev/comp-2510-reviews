@@ -137,6 +137,14 @@ Node *reverse_list(Node *head) {
     }
     return prev;
 }
+
+void free_list(Node *head) {
+    while (head != NULL) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+}
 ```
 
 ### Question 3
@@ -161,22 +169,8 @@ int *filter_evens(const int *arr, size_t n, size_t *out_count) {
     }
     return result;
 }
-```
- 
 
 ### Question 4
-
-```c
-void free_list(Node *head) {
-    while (head != NULL) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
-}
-```
-
-### Question 5
 
 ```c
 int stack_push(Stack *s, int v) {
@@ -192,7 +186,7 @@ int stack_pop(Stack *s, int *out) {
 }
 ```
 
-### Question 6
+### Question 5
 
 ```c
 int enqueue(Queue *q, int v) {
@@ -211,7 +205,7 @@ int dequeue(Queue *q, int *out) {
 }
 ```
 
-### Question 7
+### Question 6
 
 
 ```c
@@ -225,7 +219,7 @@ const char *day_name(Day d) {
 }
 ```
 
-### Question 8
+### Question 7
 
 ```c
 double value_total(const Value *vals, size_t n) {

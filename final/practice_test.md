@@ -880,7 +880,7 @@ Write `int *filter_evens(const int *arr, size_t n, size_t *out_count)`. It retur
 
 Example: `{3, 8, -2, 5, 10}` gives `{8, -2, 10}` with `*out_count == 3`.
  
-#### Question 5: Stack
+### Question 4: Stack
 
 A fixed-size stack of ints is stored in an array:
  
@@ -898,7 +898,7 @@ A new stack is created with `Stack s = { {0}, -1 };`.
 Write `int stack_push(Stack *s, int v)` and `int stack_pop(Stack *s, int *out)`. Both return 1 on success. `stack_push` returns 0 (and changes nothing) if the stack is full, and `stack_pop` returns 0 (and writes nothing) if the stack is empty.
 
 
-### Question 6: Queue
+### Question 5: Queue
 
 A fixed-size queue of ints is stored in an array that **reuses freed slots** (a circular buffer):
  
@@ -916,7 +916,7 @@ A new queue is created with `Queue q = {0};`.
  
 Write `int enqueue(Queue *q, int v)` and `int dequeue(Queue *q, int *out)`. Both return 1 on success. `enqueue` returns 0 (and changes nothing) if the queue is full, and `dequeue` returns 0 (and writes nothing) if it is empty. Use `%` to wrap indices.
 
-### Question 7: Enum Lookup
+### Question 6: Enum Lookup
 
 ```c
 typedef enum { MON, TUE, WED, THU, FRI, SAT, SUN, DAY_COUNT } Day;
@@ -928,7 +928,7 @@ Write `const char *day_name(Day d)`, which returns the full name of the day (`"M
 - Return `"Invalid"` if `d` is outside the valid range.
 Example: `day_name(WED)` returns `"Wednesday"`.
 
-### Question 8: Tagged Unions
+### Question 7: Tagged Unions
 
 A `Value` holds either an int, a double, or a string, and the `type` field records which one is currently stored:
  
